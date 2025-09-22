@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Lux - Aquecedores e Piscinas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilos para o carrossel do hero */
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            z-index: 1;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        /* Estilos para o carrossel de marcas */
+        .marcas-carousel-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            /* Efeito de fade nas laterais */
+            -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+        }
+        .marcas-carousel {
+            display: flex;
+            width: max-content; /* Garante que todos os logos fiquem na mesma linha */
+            animation: scroll 25s linear infinite;
+        }
+        .marcas-carousel img {
+            flex-shrink: 0; /* Impede que as imagens encolham */
+            margin: 0 2rem; /* Espaçamento entre as imagens */
+            height: 3rem; /* Altura dos logos */
+        }
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                /* Move o carrossel para a esquerda pelo tamanho exato da primeira metade das imagens */
+                transform: translateX(-50%);
+            }
+        }
+        /* Pausa a animação com hover */
+        .marcas-carousel-container:hover .marcas-carousel {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Cabeçalho e Navegação -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+           <a href="#">
+                <img src="logo_premium.png" alt="Logo Premium Lux" class="h-10 w-auto">
+            </a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#servicos" class="text-gray-600 hover:text-blue-600 transition duration-300">Serviços</a>
+                <a href="#marcas" class="text-gray-600 hover:text-blue-600 transition duration-300">Marcas</a>
+                <a href="#sobre" class="text-gray-600 hover:text-blue-600 transition duration-300">Sobre Nós</a>
+                <a href="#contato" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 transition duration-300">Solicite um Orçamento</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#servicos" class="block px-6 py-2 text-sm text-gray-600 hover:bg-gray-200">Serviços</a>
+            <a href="#marcas" class="block px-6 py-2 text-sm text-gray-600 hover:bg-gray-200">Marcas</a>
+            <a href="#sobre" class="block px-6 py-2 text-sm text-gray-600 hover:bg-gray-200">Sobre Nós</a>
+            <a href="#contato" class="block px-6 py-4 text-sm bg-blue-600 text-white text-center font-bold">Solicite um Orçamento</a>
+        </div>
+    </header>
+
+    <!-- Seção Principal (Hero) com Carrossel -->
+    <main class="text-white relative">
+        <div id="hero-carousel" class="relative h-[60vh] md:h-[80vh] min-h-[400px]">
+            <!-- Slides do Carrossel -->
+            <div class="carousel-slide active" style="background-image: url('https://images.unsplash.com/photo-1579034233520-693d5516a5a3?q=80&w=1974&auto=format&fit=crop');"></div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1580252192257-a3f2dcc150f4?q=80&w=2070&auto=format&fit=crop');"></div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1567409385055-f76a5c1eda43?q=80&w=2070&auto=format&fit=crop');"></div>
+            
+            <div class="hero-bg-overlay"></div>
+        </div>
+        
+        <div class="absolute top-0 left-0 w-full h-full flex items-center justify-center">
+            <div class="hero-content container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">Conforto e Lazer o Ano Inteiro</h2>
+                <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto">Especialistas em venda, instalação e manutenção de aquecedores para piscinas, bombas e filtros.</p>
+                <a href="#contato" class="bg-yellow-500 text-blue-900 font-bold px-8 py-4 rounded-full hover:bg-yellow-400 transition duration-300 text-lg">Quero um Orçamento Agora</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Seção de Serviços -->
+    <section id="servicos" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h3 class="text-3xl font-bold text-center mb-2">Nossos Serviços</h3>
+            <p class="text-center text-gray-600 mb-12">Soluções completas para sua área de lazer.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card Serviço 1 -->
+                <div class="bg-gray-50 p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition duration-300">
+                    <div class="mb-4"><svg class="w-16 h-16 mx-auto text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.657 7.343A8 8 0 0117.657 18.657z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1014.12 11.88a3 3 0 00-4.242 4.242z"></path></svg></div>
+                    <h4 class="text-xl font-bold mb-2">Aquecedores para Piscinas</h4>
+                    <p class="text-gray-600">Venda e instalação dos melhores sistemas de aquecimento para sua piscina.</p>
+                </div>
+                <!-- Card Serviço 2 -->
+                <div class="bg-gray-50 p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition duration-300">
+                    <div class="mb-4"><svg class="w-16 h-16 mx-auto text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M12 6V3m0 18v-3M5.636 5.636l-1.414-1.414m15.556 15.556l-1.414-1.414M18.364 5.636l1.414-1.414M4.222 19.778l1.414-1.414M12 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg></div>
+                    <h4 class="text-xl font-bold mb-2">Bombas e Filtros</h4>
+                    <p class="text-gray-600">Instalamos bombas e filtros que garantem a pureza e a qualidade da água.</p>
+                </div>
+                <!-- Card Serviço 3 -->
+                <div class="bg-gray-50 p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition duration-300">
+                     <div class="mb-4"><svg class="w-16 h-16 mx-auto text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg></div>
+                    <h4 class="text-xl font-bold mb-2">Manutenção Preventiva</h4>
+                    <p class="text-gray-600">Planos de manutenção para garantir a durabilidade dos seus equipamentos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Marcas -->
+    <section id="marcas" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h3 class="text-3xl font-bold text-center mb-12">Trabalhamos com as Melhores Marcas</h3>
+            <div class="marcas-carousel-container">
+                <div class="marcas-carousel">
+                    <!-- Logos originais -->
+                    <img src="https://placehold.co/150x60/F0F0F0/000000?text=BOSCH" alt="Logo da Marca Bosch">
+                    <img src="https://placehold.co/150x60/F0F0F0/000000?text=RHEEM" alt="Logo da Marca Rheem">
+                    <img src="https://placehold.co/150x60/F0F0F0/000000?text=KOMECO" alt="Logo da Marca Komeco">
+                    <img src="https://placehold.co/150x60/F0F0F0/000000?text=LORENZETTI" alt="Logo da Marca Lorenzetti">
+                    <img src="https://placehold.co/150x60/F0F0F0/000000?text=NAUTILUS" alt="Logo da Marca Nautilus">
+                    <!-- Logos duplicados para o efeito de loop -->
+                    <img src="https://placehold.co/150x60/F0F0F0/000000?text=BOSCH" alt="Logo da Marca Bosch">
+                    <img src="https://placehold.co/150x60/F0F0F0/000000?text=RHEEM" alt="Logo da Marca Rheem">
+                    <img src="https://placehold.co/150x60/F0F0F0/000000?text=KOMECO" alt="Logo da Marca Komeco">
+                    <img src="https://placehold.co/150x60/F0F0F0/000000?text=LORENZETTI" alt="Logo da Marca Lorenzetti">
+                    <img src="https://placehold.co/150x60/F0F0F0/000000?text=NAUTILUS" alt="Logo da Marca Nautilus">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre Nós -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <img src="https://placehold.co/600x400/005599/FFFFFF?text=Nossa+Equipe" alt="Equipe Premium Lux" class="rounded-lg shadow-2xl w-full">
+            </div>
+            <div class="md:w-1/2">
+                <h3 class="text-3xl font-bold mb-4">Sobre a Premium Lux</h3>
+                <p class="text-gray-600 mb-4">
+                    Com mais de 10 anos de experiência, a Premium Lux se consolidou como referência em aquecimento de piscinas e soluções para áreas de lazer. Nossa missão é proporcionar conforto e bem-estar aos nossos clientes através de produtos de alta qualidade e um serviço técnico impecável.
+                </p>
+                <p class="text-gray-600">
+                    Nossa equipe é formada por técnicos qualificados e experientes, prontos para oferecer o melhor atendimento, desde a consultoria inicial para a escolha do equipamento ideal até a instalação e manutenção contínua.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Contato e Rodapé -->
+    <footer id="contato" class="bg-blue-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold mb-2">Pronto para ter sua piscina aquecida?</h3>
+                <p class="text-blue-200">Entre em contato conosco. Nossa equipe está pronta para te atender!</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Premium Lux</h4>
+                    <p class="text-blue-200">Vendas, Instalação e Manutenção de Aquecedores e Equipamentos para Piscinas.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contato</h4>
+                    <p class="mb-2">
+                        <a href="https://wa.me/5511999999999" target="_blank" class="text-yellow-400 hover:text-white transition duration-300 flex items-center justify-center md:justify-start gap-2">
+                           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10.2 3.442A7.379 7.379 0 003.442 10.2a7.379 7.379 0 006.758 6.758 7.379 7.379 0 006.758-6.758A7.379 7.379 0 0010.2 3.442zM14.5 11.7a.6.6 0 01-.52.32h-.87c-.24 0-.46-.1-.62-.27l-1.35-1.35c-.1-.1-.23-.13-.35-.13h-.17c-.12 0-.25.04-.35.13l-.88.88c-.16.16-.38.25-.6.25s-.44-.09-.6-.25l-2.1-2.1a.843.843 0 01-.25-.6c0-.22.09-.44.25-.6l.88-.88c.1-.1.13-.23.13-.35v-.17c0-.12-.04-.25-.13-.35l-1.35-1.35a.843.843 0 00-.62-.27h-.87a.6.6 0 00-.52.32.96.96 0 00-.22.7c.07.34.2.68.38 1.02.5 1 1.18 2.02 2 2.83s1.82 1.48 2.83 2c.34.18.68.3 1.02.38.28.05.5.01.7-.22z"></path></svg>
+                            (11) 98314-6504 (WhatsApp)
+                        </a>
+                    </p>
+                    <p>
+                        <a href="mailto:contato@premiumluxaquecedores.com.br" class="text-yellow-400 hover:text-white transition duration-300 flex items-center justify-center md:justify-start gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>
+                            contato@premiumlux.com.br
+                        </a>
+                    </p>
+                </div>
+                <div>
+                     <h4 class="font-bold text-lg mb-4">Atendimento</h4>
+                    <p class="text-blue-200">Atendemos em toda a Grande São Paulo, Litoral e Interior.</p>
+                </div>
+            </div>
+            <div class="border-t border-blue-800 mt-12 pt-6 text-center text-sm text-blue-300">
+                <p>&copy; 2025 Igor Leal. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Script para menu mobile ---
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        const mobileLinks = mobileMenu.getElementsByTagName('a');
+        for(let link of mobileLinks) {
+            link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); });
+        }
+
+        // --- Script para o Carrossel ---
+        const slides = document.querySelectorAll('.carousel-slide');
+        let currentSlide = 0;
+        const slideInterval = 5000;
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(nextSlide, slideInterval);
+    </script>
+</body>
+</html>
+
