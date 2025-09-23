@@ -9,6 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
         body {
             font-family: 'Inter', sans-serif;
         }
@@ -47,47 +50,84 @@
             width: 100%;
             overflow: hidden;
             position: relative;
-            /* Efeito de fade nas laterais */
             -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
             mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
         }
         .marcas-carousel {
             display: flex;
-            width: max-content; /* Garante que todos os logos fiquem na mesma linha */
+            width: max-content;
             animation: scroll 25s linear infinite;
         }
         .marcas-carousel img {
-            flex-shrink: 0; /* Impede que as imagens encolham */
-            margin: 0 2rem; /* Espaçamento entre as imagens */
-            height: 3rem; /* Altura dos logos */
+            flex-shrink: 0;
+            margin: 0 2rem;
+            height: 3rem;
         }
         @keyframes scroll {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                /* Move o carrossel para a esquerda pelo tamanho exato da primeira metade das imagens */
-                transform: translateX(-50%);
-            }
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
-        /* Pausa a animação com hover */
         .marcas-carousel-container:hover .marcas-carousel {
             animation-play-state: paused;
+        }
+        
+        /* Estilos para o menu dropdown */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu {
+            display: none;
         }
     </style>
 </head>
 <body class="bg-gray-100 text-gray-800">
 
+    <!-- Mobile Menu Overlay -->
+    <div id="menu-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40 transition-opacity duration-300"></div>
+
+    <!-- Mobile Menu Panel -->
+    <div id="mobile-menu" class="fixed top-0 -right-full h-full w-4/5 max-w-sm bg-white shadow-xl z-50 transition-all duration-300 ease-in-out">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <span class="text-xl font-bold text-blue-800">Menu</span>
+                <button id="close-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="flex flex-col space-y-4">
+                <a href="produtos.html" class="text-lg text-gray-700 hover:text-blue-600 py-2">Produtos</a>
+                <a href="#marcas" class="text-lg text-gray-700 hover:text-blue-600 py-2">Marcas</a>
+                <a href="#sobre" class="text-lg text-gray-700 hover:text-blue-600 py-2">Sobre Nós</a>
+                <a href="#depoimentos" class="text-lg text-gray-700 hover:text-blue-600 py-2">Depoimentos</a>
+                <a href="#contato" class="mt-4 block bg-blue-600 text-white px-4 py-3 rounded-full text-center hover:bg-blue-700 transition duration-300">Solicite um Orçamento</a>
+            </div>
+        </div>
+    </div>
+
+
     <!-- Cabeçalho e Navegação -->
-    <header class="bg-white shadow-md sticky top-0 z-50">
+    <header class="bg-white shadow-md sticky top-0 z-30">
         <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-           <a href="#">
-                <img src="logo_premium.png" alt="Logo Premium Lux" class="h-10 w-auto">
+           <a href="index.html">
+                <img src="logo_premium.png" alt="Logo Premium Lux" class="h-16 w-auto">
             </a>
             <div class="hidden md:flex space-x-6 items-center">
-                <a href="#servicos" class="text-gray-600 hover:text-blue-600 transition duration-300">Serviços</a>
+                <!-- Menu Dropdown de Produtos -->
+                <div class="relative dropdown">
+                    <a href="produtos.html" class="text-gray-600 hover:text-blue-600 transition duration-300 flex items-center">
+                        Produtos
+                        <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </a>
+                    <div class="dropdown-menu absolute bg-white shadow-lg rounded-md mt-2 py-2 w-56 z-50">
+                        <a href="produtos.html#aquecedores-gas" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Aquecedores a Gás</a>
+                        <a href="produtos.html#aquecedores-solares" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Aquecedores Solares</a>
+                        <a href="produtos.html#bombas" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Bombas de Piscina</a>
+                        <a href="produtos.html#filtros" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Filtros e Acessórios</a>
+                    </div>
+                </div>
                 <a href="#marcas" class="text-gray-600 hover:text-blue-600 transition duration-300">Marcas</a>
                 <a href="#sobre" class="text-gray-600 hover:text-blue-600 transition duration-300">Sobre Nós</a>
+                <a href="#depoimentos" class="text-gray-600 hover:text-blue-600 transition duration-300">Depoimentos</a>
                 <a href="#contato" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 transition duration-300">Solicite um Orçamento</a>
             </div>
             <div class="md:hidden">
@@ -96,26 +136,16 @@
                 </button>
             </div>
         </nav>
-        <!-- Menu Mobile -->
-        <div id="mobile-menu" class="hidden md:hidden">
-            <a href="#servicos" class="block px-6 py-2 text-sm text-gray-600 hover:bg-gray-200">Serviços</a>
-            <a href="#marcas" class="block px-6 py-2 text-sm text-gray-600 hover:bg-gray-200">Marcas</a>
-            <a href="#sobre" class="block px-6 py-2 text-sm text-gray-600 hover:bg-gray-200">Sobre Nós</a>
-            <a href="#contato" class="block px-6 py-4 text-sm bg-blue-600 text-white text-center font-bold">Solicite um Orçamento</a>
-        </div>
     </header>
 
     <!-- Seção Principal (Hero) com Carrossel -->
     <main class="text-white relative">
         <div id="hero-carousel" class="relative h-[60vh] md:h-[80vh] min-h-[400px]">
-            <!-- Slides do Carrossel -->
             <div class="carousel-slide active" style="background-image: url('https://images.unsplash.com/photo-1579034233520-693d5516a5a3?q=80&w=1974&auto=format&fit=crop');"></div>
             <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1580252192257-a3f2dcc150f4?q=80&w=2070&auto=format&fit=crop');"></div>
-            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1567409385055-f76a5c1eda43?q=80&w=2070&auto=format&fit=crop');"></div>
-            
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1567409385055-f7ргаa5c1eda43?q=80&w=2070&auto=format&fit=crop');"></div>
             <div class="hero-bg-overlay"></div>
         </div>
-        
         <div class="absolute top-0 left-0 w-full h-full flex items-center justify-center">
             <div class="hero-content container mx-auto px-6 text-center">
                 <h2 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">Conforto e Lazer o Ano Inteiro</h2>
@@ -124,34 +154,6 @@
             </div>
         </div>
     </main>
-
-    <!-- Seção de Serviços -->
-    <section id="servicos" class="py-20 bg-white">
-        <div class="container mx-auto px-6">
-            <h3 class="text-3xl font-bold text-center mb-2">Nossos Serviços</h3>
-            <p class="text-center text-gray-600 mb-12">Soluções completas para sua área de lazer.</p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Card Serviço 1 -->
-                <div class="bg-gray-50 p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition duration-300">
-                    <div class="mb-4"><svg class="w-16 h-16 mx-auto text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.657 7.343A8 8 0 0117.657 18.657z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1014.12 11.88a3 3 0 00-4.242 4.242z"></path></svg></div>
-                    <h4 class="text-xl font-bold mb-2">Aquecedores para Piscinas</h4>
-                    <p class="text-gray-600">Venda e instalação dos melhores sistemas de aquecimento para sua piscina.</p>
-                </div>
-                <!-- Card Serviço 2 -->
-                <div class="bg-gray-50 p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition duration-300">
-                    <div class="mb-4"><svg class="w-16 h-16 mx-auto text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M12 6V3m0 18v-3M5.636 5.636l-1.414-1.414m15.556 15.556l-1.414-1.414M18.364 5.636l1.414-1.414M4.222 19.778l1.414-1.414M12 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg></div>
-                    <h4 class="text-xl font-bold mb-2">Bombas e Filtros</h4>
-                    <p class="text-gray-600">Instalamos bombas e filtros que garantem a pureza e a qualidade da água.</p>
-                </div>
-                <!-- Card Serviço 3 -->
-                <div class="bg-gray-50 p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition duration-300">
-                     <div class="mb-4"><svg class="w-16 h-16 mx-auto text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg></div>
-                    <h4 class="text-xl font-bold mb-2">Manutenção Preventiva</h4>
-                    <p class="text-gray-600">Planos de manutenção para garantir a durabilidade dos seus equipamentos.</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- Seção de Marcas -->
     <section id="marcas" class="py-20 bg-gray-100">
@@ -194,6 +196,46 @@
         </div>
     </section>
 
+    <!-- Seção de Depoimentos -->
+    <section id="depoimentos" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h3 class="text-3xl font-bold text-center mb-2">O que nossos clientes dizem</h3>
+            <p class="text-center text-gray-600 mb-12">A satisfação de quem confia em nosso trabalho.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <p class="text-gray-600 mb-6 italic">"Serviço impecável! A equipe foi super atenciosa e a instalação do aquecedor foi rápida e limpa. Minha piscina ficou perfeita para usar o ano todo."</p>
+                    <div class="flex items-center">
+                        <img class="w-12 h-12 rounded-full mr-4" src="https://placehold.co/100x100/E2E8F0/4A5568?text=M" alt="Avatar de cliente">
+                        <div>
+                            <p class="font-bold">Mariana S.</p>
+                            <p class="text-sm text-gray-500">São Paulo, SP</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <p class="text-gray-600 mb-6 italic">"Contratei a manutenção preventiva e fiquei muito satisfeito. Profissionais competentes e transparentes. Recomendo a todos!"</p>
+                    <div class="flex items-center">
+                        <img class="w-12 h-12 rounded-full mr-4" src="https://placehold.co/100x100/E2E8F0/4A5568?text=J" alt="Avatar de cliente">
+                        <div>
+                            <p class="font-bold">João Carlos</p>
+                            <p class="text-sm text-gray-500">Guarujá, SP</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <p class="text-gray-600 mb-6 italic">"Desde o primeiro contato até a finalização do serviço, tudo correu perfeitamente. A Premium Lux superou minhas expectativas. Ótimo atendimento!"</p>
+                    <div class="flex items-center">
+                        <img class="w-12 h-12 rounded-full mr-4" src="https://placehold.co/100x100/E2E8F0/4A5568?text=A" alt="Avatar de cliente">
+                        <div>
+                            <p class="font-bold">Ana Pereira</p>
+                            <p class="text-sm text-gray-500">Campinas, SP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Seção de Contato e Rodapé -->
     <footer id="contato" class="bg-blue-900 text-white pt-16 pb-8">
         <div class="container mx-auto px-6">
@@ -204,26 +246,31 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
                 <div>
                     <h4 class="font-bold text-lg mb-4">Premium Lux</h4>
-                    <p class="text-blue-200">Vendas, Instalação e Manutenção de Aquecedores e Equipamentos para Piscinas.</p>
+                    <p class="text-blue-200 text-sm">Especialistas em venda, instalação e manutenção de aquecedores para piscinas, bombas e filtros.</p>
                 </div>
                 <div>
-                    <h4 class="font-bold text-lg mb-4">Contato</h4>
+                    <h4 class="font-bold text-lg mb-4">Navegação</h4>
+                    <ul class="space-y-2">
+                        <li><a href="produtos.html" class="text-blue-200 hover:text-white transition duration-300">Produtos</a></li>
+                        <li><a href="#marcas" class="text-blue-200 hover:text-white transition duration-300">Marcas</a></li>
+                        <li><a href="#sobre" class="text-blue-200 hover:text-white transition duration-300">Sobre Nós</a></li>
+                        <li><a href="#depoimentos" class="text-blue-200 hover:text-white transition duration-300">Depoimentos</a></li>
+                    </ul>
+                </div>
+                <div>
+                     <h4 class="font-bold text-lg mb-4">Contato</h4>
                     <p class="mb-2">
-                        <a href="https://wa.me/5511999999999" target="_blank" class="text-yellow-400 hover:text-white transition duration-300 flex items-center justify-center md:justify-start gap-2">
-                           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10.2 3.442A7.379 7.379 0 003.442 10.2a7.379 7.379 0 006.758 6.758 7.379 7.379 0 006.758-6.758A7.379 7.379 0 0010.2 3.442zM14.5 11.7a.6.6 0 01-.52.32h-.87c-.24 0-.46-.1-.62-.27l-1.35-1.35c-.1-.1-.23-.13-.35-.13h-.17c-.12 0-.25.04-.35.13l-.88.88c-.16.16-.38.25-.6.25s-.44-.09-.6-.25l-2.1-2.1a.843.843 0 01-.25-.6c0-.22.09-.44.25-.6l.88-.88c.1-.1.13-.23.13-.35v-.17c0-.12-.04-.25-.13-.35l-1.35-1.35a.843.843 0 00-.62-.27h-.87a.6.6 0 00-.52.32.96.96 0 00-.22.7c.07.34.2.68.38 1.02.5 1 1.18 2.02 2 2.83s1.82 1.48 2.83 2c.34.18.68.3 1.02.38.28.05.5.01.7-.22z"></path></svg>
-                            (11) 98314-6504 (WhatsApp)
+                        <a href="https://wa.me/5511983146504" target="_blank" class="text-blue-200 hover:text-white transition duration-300 flex items-center justify-center md:justify-start gap-2">
+                           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.875 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                            (11) 98314-6504
                         </a>
                     </p>
                     <p>
-                        <a href="mailto:contato@premiumluxaquecedores.com.br" class="text-yellow-400 hover:text-white transition duration-300 flex items-center justify-center md:justify-start gap-2">
+                        <a href="mailto:contato@premiumlux.com.br" class="text-blue-200 hover:text-white transition duration-300 flex items-center justify-center md:justify-start gap-2">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>
                             contato@premiumlux.com.br
                         </a>
                     </p>
-                </div>
-                <div>
-                     <h4 class="font-bold text-lg mb-4">Atendimento</h4>
-                    <p class="text-blue-200">Atendemos em toda a Grande São Paulo, Litoral e Interior.</p>
                 </div>
             </div>
             <div class="border-t border-blue-800 mt-12 pt-6 text-center text-sm text-blue-300">
@@ -232,14 +279,39 @@
         </div>
     </footer>
 
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me/5511983146504" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 transition duration-300 z-50 flex items-center justify-center">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.875 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.165-1.68c1.8.992 3.833 1.52 5.827 1.521h.005c6.547 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
     <script>
         // --- Script para menu mobile ---
         const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        const menuOverlay = document.getElementById('menu-overlay');
+
+        function openMenu() {
+            mobileMenu.classList.remove('-right-full');
+            mobileMenu.classList.add('right-0');
+            menuOverlay.classList.remove('hidden');
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.add('-right-full');
+            mobileMenu.classList.remove('right-0');
+            menuOverlay.classList.add('hidden');
+        }
+
+        menuBtn.addEventListener('click', openMenu);
+        closeBtn.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+
         const mobileLinks = mobileMenu.getElementsByTagName('a');
         for(let link of mobileLinks) {
-            link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); });
+            link.addEventListener('click', closeMenu);
         }
 
         // --- Script para o Carrossel ---

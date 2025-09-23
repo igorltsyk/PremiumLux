@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - Premium Lux Aquecedores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilos para o menu dropdown */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- Mobile Menu Overlay -->
+    <div id="menu-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40 transition-opacity duration-300"></div>
+
+    <!-- Mobile Menu Panel -->
+    <div id="mobile-menu" class="fixed top-0 -right-full h-full w-4/5 max-w-sm bg-white shadow-xl z-50 transition-all duration-300 ease-in-out">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <span class="text-xl font-bold text-blue-800">Menu</span>
+                <button id="close-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="flex flex-col space-y-4">
+                <a href="produtos.html" class="text-lg text-blue-600 font-semibold py-2">Produtos</a>
+                <a href="index.html#marcas" class="text-lg text-gray-700 hover:text-blue-600 py-2">Marcas</a>
+                <a href="index.html#sobre" class="text-lg text-gray-700 hover:text-blue-600 py-2">Sobre Nós</a>
+                <a href="index.html#depoimentos" class="text-lg text-gray-700 hover:text-blue-600 py-2">Depoimentos</a>
+                <a href="index.html#contato" class="mt-4 block bg-blue-600 text-white px-4 py-3 rounded-full text-center hover:bg-blue-700 transition duration-300">Solicite um Orçamento</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho e Navegação -->
+    <header class="bg-white shadow-md sticky top-0 z-30">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+           <a href="index.html">
+                <img src="logo_premium.png" alt="Logo Premium Lux" class="h-16 w-auto">
+            </a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <!-- Menu Dropdown de Produtos -->
+                <div class="relative dropdown">
+                    <a href="produtos.html" class="text-blue-600 font-semibold flex items-center">
+                        Produtos
+                        <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </a>
+                    <div class="dropdown-menu absolute bg-white shadow-lg rounded-md mt-2 py-2 w-56 z-50">
+                        <a href="#aquecedores-gas" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Aquecedores a Gás</a>
+                        <a href="#aquecedores-solares" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Aquecedores Solares</a>
+                        <a href="#bombas" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Bombas de Piscina</a>
+                        <a href="#filtros" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Filtros e Acessórios</a>
+                    </div>
+                </div>
+                <a href="index.html#marcas" class="text-gray-600 hover:text-blue-600 transition duration-300">Marcas</a>
+                <a href="index.html#sobre" class="text-gray-600 hover:text-blue-600 transition duration-300">Sobre Nós</a>
+                <a href="index.html#depoimentos" class="text-gray-600 hover:text-blue-600 transition duration-300">Depoimentos</a>
+                <a href="index.html#contato" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 transition duration-300">Solicite um Orçamento</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Seção de Produtos -->
+        <section id="produtos" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-4">Nossos Produtos</h2>
+                <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto">As melhores soluções para o aquecimento e cuidado da sua piscina. Trabalhamos com equipamentos de alta tecnologia para garantir seu conforto e segurança.</p>
+                
+                <!-- Categoria 1 -->
+                <div id="aquecedores-gas" class="mb-16">
+                    <h3 class="text-2xl font-bold mb-8 border-l-4 border-blue-600 pl-4">Aquecedores a Gás</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Card Produto 1.1 -->
+                        <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group">
+                            <img src="https://placehold.co/600x400/005599/FFFFFF?text=Produto+1" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300">
+                            <div class="p-6">
+                                <h4 class="text-xl font-bold mb-2">Modelo Exemplo 1</h4>
+                                <p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p>
+                                <a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a>
+                            </div>
+                        </div>
+                         <!-- Adicione mais 3 cards aqui para completar a linha -->
+                        <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/005599/FFFFFF?text=Produto+2" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 2</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                        <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/005599/FFFFFF?text=Produto+3" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 3</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                        <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/005599/FFFFFF?text=Produto+4" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 4</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                    </div>
+                </div>
+
+                <!-- Categoria 2 -->
+                <div id="aquecedores-solares" class="mb-16">
+                    <h3 class="text-2xl font-bold mb-8 border-l-4 border-yellow-500 pl-4">Aquecedores Solares</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/F29F05/FFFFFF?text=Produto+1" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 1</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                        <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/F29F05/FFFFFF?text=Produto+2" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 2</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                        <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/F29F05/FFFFFF?text=Produto+3" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 3</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                        <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/F29F05/FFFFFF?text=Produto+4" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 4</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                    </div>
+                </div>
+
+                <!-- Categoria 3 -->
+                <div id="bombas" class="mb-16">
+                    <h3 class="text-2xl font-bold mb-8 border-l-4 border-teal-600 pl-4">Bombas de Piscina</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                       <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/007A7A/FFFFFF?text=Produto+1" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 1</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                       <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/007A7A/FFFFFF?text=Produto+2" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 2</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                       <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/007A7A/FFFFFF?text=Produto+3" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 3</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                       <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/007A7A/FFFFFF?text=Produto+4" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 4</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                    </div>
+                </div>
+
+                <!-- Categoria 4 -->
+                <div id="filtros">
+                    <h3 class="text-2xl font-bold mb-8 border-l-4 border-gray-600 pl-4">Filtros e Acessórios</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                       <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/5C6B73/FFFFFF?text=Produto+1" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 1</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                       <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/5C6B73/FFFFFF?text=Produto+2" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 2</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                       <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/5C6B73/FFFFFF?text=Produto+3" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 3</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                       <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden group"> <img src="https://placehold.co/600x400/5C6B73/FFFFFF?text=Produto+4" alt="Imagem do Produto" class="w-full h-56 object-cover transform group-hover:scale-105 transition duration-300"> <div class="p-6"><h4 class="text-xl font-bold mb-2">Modelo Exemplo 4</h4><p class="text-gray-600 mb-4 text-sm">Descrição breve do produto, suas principais características e benefícios.</p><a href="index.html#contato" class="text-blue-600 font-semibold hover:underline">Solicitar Orçamento &rarr;</a></div></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer id="contato" class="bg-blue-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <img src="logo_premium_white.png" alt="Logo Premium Lux Branca" class="h-12 w-auto mb-4 mx-auto md:mx-0">
+                    <p class="text-blue-200 text-sm">Especialistas em venda, instalação e manutenção de aquecedores para piscinas, bombas e filtros.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navegação</h4>
+                    <ul class="space-y-2">
+                        <li><a href="produtos.html" class="text-blue-200 hover:text-white transition duration-300">Produtos</a></li>
+                        <li><a href="index.html#marcas" class="text-blue-200 hover:text-white transition duration-300">Marcas</a></li>
+                        <li><a href="index.html#sobre" class="text-blue-200 hover:text-white transition duration-300">Sobre Nós</a></li>
+                        <li><a href="index.html#depoimentos" class="text-blue-200 hover:text-white transition duration-300">Depoimentos</a></li>
+                    </ul>
+                </div>
+                <div>
+                     <h4 class="font-bold text-lg mb-4">Contato</h4>
+                    <p class="mb-2">
+                        <a href="https://wa.me/5511983146504" target="_blank" class="text-blue-200 hover:text-white transition duration-300 flex items-center justify-center md:justify-start gap-2">
+                           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.875 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                            (11) 98314-6504
+                        </a>
+                    </p>
+                    <p>
+                        <a href="mailto:contato@premiumlux.com.br" class="text-blue-200 hover:text-white transition duration-300 flex items-center justify-center md:justify-start gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>
+                            contato@premiumlux.com.br
+                        </a>
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-blue-800 mt-12 pt-6 text-center text-sm text-blue-300">
+                <p>&copy; 2025 Igor Leal. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me/5511983146504" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 transition duration-300 z-50 flex items-center justify-center">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.875 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.165-1.68c1.8.992 3.833 1.52 5.827 1.521h.005c6.547 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <script>
+        // --- Script para menu mobile ---
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+
+        function openMenu() {
+            mobileMenu.classList.remove('-right-full');
+            mobileMenu.classList.add('right-0');
+            menuOverlay.classList.remove('hidden');
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.add('-right-full');
+            mobileMenu.classList.remove('right-0');
+            menuOverlay.classList.add('hidden');
+        }
+
+        menuBtn.addEventListener('click', openMenu);
+        closeBtn.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        
+        const mobileLinks = mobileMenu.getElementsByTagName('a');
+        for(let link of mobileLinks) {
+            link.addEventListener('click', closeMenu);
+        }
+    </script>
+</body>
+</html>
+
